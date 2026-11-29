@@ -11,6 +11,15 @@ tags:
 draft: false
 ---
 
+**At a glance:** split one large subscription deployment into separate deployment stacks, and let each stack read the outputs of the others.
+
+| Problem | With separate stacks |
+| --- | --- |
+| Every change resubmits the whole environment, network included | The pipeline deploys only the stacks that changed |
+| The compiled template with all AVM modules runs into ARM's 4 MB limit | Each stack is its own deployment request with only its own resources |
+
+How much time you save depends on your environment, so measure your pipeline before and after the split.
+
 We used to deploy the entire subscription in one go. The network, shared services, and workloads all went through the same Bicep entrypoint. It was straightforward to follow: one deployment described the environment.
 
 That became harder to maintain as the templates grew. We were using Azure Verified Modules (AVM), and combining those modules in a subscription-wide deployment brought us up against ARM's 4 MB template limit. The Bicep files could look manageable while the compiled template included the definitions of all those modules.
