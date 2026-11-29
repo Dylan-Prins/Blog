@@ -1,0 +1,29 @@
+/* Shareable heading links: always visible, so they also work on touch screens */
+.md-content :is(h1, h2, h3, h4, h5, h6) .anchor {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: 0.4em;
+    color: var(--secondary);
+    opacity: 0.45;
+    user-select: none;
+    position: relative;
+}
+
+.md-content :is(h1, h2, h3, h4, h5, h6):hover .anchor,
+.md-content .anchor:focus-visible {
+    opacity: 1;
+}
+
+.md-content .anchor.copied::after {
+    content: "Link copied";
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: normal;
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    background: var(--tertiary);
+    color: var(--primary);
+}
