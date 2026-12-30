@@ -36,9 +36,23 @@ A health model is an Azure resource of type `Microsoft.CloudHealth/healthmodels`
 
 Each entity is `Healthy`, `Degraded`, `Unhealthy`, or `Unknown`. By default it takes the worst state of its own signals and its children, and passes that state up to its parents.
 
+## A webshop platform as an example
+
+This is a health model I built for a webshop platform:
+
+[![Health model graph of a webshop. The Front Door mollie entity is unhealthy, and that state is passed up through Azure Front Door and Webshop to the root. All other entities are healthy.](webshop-health-model.png)](webshop-health-model.png)
+
+The left branch has the Front Door entities with the container apps behind them. The right branch, "Platformdiensten" (platform services), has the Service Bus with its queues, the storage account, and the Key Vault.
+
+Only "Front Door mollie" has a failing signal of its own. The red line shows how that state travels up through "Azure Front Door" and "Webshop" to the root. The `mollie` container app underneath it is healthy, and so are the other two Front Door entities, so I'd start looking at the Front Door side of that one connection.
+
+The model also shows what isn't affected: the queues, storage, and Key Vault are all green.
+
 ## Start with the customer flow
 
 If you import a whole resource group and work upwards from there, you get a list of resources with colours. Microsoft's [health modeling guidance](https://learn.microsoft.com/en-us/azure/azure-monitor/health-models/health-modeling) starts from the other end, with what the customer needs to be able to do.
+
+The webshop model above is grouped by platform layer, which works well for finding the cause. The example in the rest of this post is grouped by customer flow, so that the alert says what the customer notices.
 
 For the order flow, the model looks like this:
 
